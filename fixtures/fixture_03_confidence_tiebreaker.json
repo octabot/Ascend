@@ -1,0 +1,20 @@
+[
+  {
+    "userId": "charlie_03",
+    "activityType": "chatbot",
+    "timestamp": "2026-08-15T11:00:00Z",
+    "skillId": "CS_01",
+    "confidenceScore": 0.6,
+    "progressStatus": "in_progress",
+    "sourceId": "web_chatbot"
+  },
+  {
+    "userId": "charlie_03",
+    "activityType": "chatbot",
+    "timestamp": "2026-08-15T11:05:00Z",
+    "skillId": "CS_01",
+    "confidenceScore": 0.95,
+    "progressStatus": "completed",
+    "sourceId": "web_chatbot"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "userId": "david_04",
+    "activityType": "quiz",
+    "timestamp": "2026-08-15T12:00:00Z",
+    "skillId": "MATH_03",
+    "confidenceScore": 0.9,
+    "progressStatus": "completed",
+    "sourceId": "mobile_app"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "userId": "alice_01",
+    "activityType": "quiz",
+    "timestamp": "2026-08-15T09:00:00Z",
+    "skillId": "MATH_01",
+    "confidenceScore": 0.95,
+    "progressStatus": "completed",
+    "sourceId": "mobile_app"
+  },
+  {
+    "userId": "alice_01",
+    "activityType": "quiz",
+    "timestamp": "2026-08-15T09:30:00Z",
+    "skillId": "MATH_02",
+    "confidenceScore": 0.92,
+    "progressStatus": "completed",
+    "sourceId": "mobile_app"
+  },
+  {
+    "userId": "alice_01",
+    "activityType": "quiz",
+    "timestamp": "2026-08-15T10:00:00Z",
+    "skillId": "MATH_03",
+    "confidenceScore": 0.88,
+    "progressStatus": "completed",
+    "sourceId": "classroom_device"
+  }
+]

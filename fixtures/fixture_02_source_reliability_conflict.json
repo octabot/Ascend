@@ -1,0 +1,29 @@
+[
+  {
+    "userId": "bob_02",
+    "activityType": "quiz",
+    "timestamp": "2026-08-15T10:00:00Z",
+    "skillId": "CS_01",
+    "confidenceScore": 0.95,
+    "progressStatus": "completed",
+    "sourceId": "mobile_app"
+  },
+  {
+    "userId": "bob_02",
+    "activityType": "chatbot",
+    "timestamp": "2026-08-15T10:05:00Z",
+    "skillId": "CS_01",
+    "confidenceScore": 0.7,
+    "progressStatus": "failed",
+    "sourceId": "web_chatbot"
+  },
+  {
+    "userId": "bob_02",
+    "activityType": "classroom",
+    "timestamp": "2026-08-15T10:15:00Z",
+    "skillId": "CS_01",
+    "confidenceScore": 0.99,
+    "progressStatus": "completed",
+    "sourceId": "in_classroom"
+  }
+]

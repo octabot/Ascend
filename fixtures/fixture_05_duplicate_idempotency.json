@@ -1,0 +1,20 @@
+[
+  {
+    "userId": "eva_05",
+    "activityType": "quiz",
+    "timestamp": "2026-08-15T13:00:00Z",
+    "skillId": "CS_01",
+    "confidenceScore": 0.95,
+    "progressStatus": "completed",
+    "sourceId": "mobile_app"
+  },
+  {
+    "userId": "eva_05",
+    "activityType": "quiz",
+    "timestamp": "2026-08-15T13:00:00Z",
+    "skillId": "CS_01",
+    "confidenceScore": 0.95,
+    "progressStatus": "completed",
+    "sourceId": "mobile_app"
+  }
+]
