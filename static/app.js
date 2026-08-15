@@ -336,3 +336,29 @@ function spawnToast(msg) {
     setTimeout(() => toast.remove(), 300);
   }, 4000);
 }
+
+// User Guide Modal Functions
+function openGuideModal() {
+  const modal = document.getElementById("guideModal");
+  if (modal) {
+    modal.style.display = "flex";
+  }
+}
+
+function closeGuideModal() {
+  const modal = document.getElementById("guideModal");
+  if (modal) {
+    modal.style.display = "none";
+  }
+}
+
+function showGuideTab(tabKey) {
+  document.getElementById("guideSectionAbout").style.display = tabKey === 'about' ? 'block' : 'none';
+  document.getElementById("guideSectionHowTo").style.display = tabKey === 'howTo' ? 'block' : 'none';
+  document.getElementById("guideSectionRules").style.display = tabKey === 'rules' ? 'block' : 'none';
+
+  document.getElementById("gTabAbout").className = tabKey === 'about' ? 'btn btn-chip active' : 'btn btn-chip';
+  document.getElementById("gTabHowTo").className = tabKey === 'howTo' ? 'btn btn-chip active' : 'btn btn-chip';
+  document.getElementById("gTabRules").className = tabKey === 'rules' ? 'btn btn-chip active' : 'btn btn-chip';
+}
+
