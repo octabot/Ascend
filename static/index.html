@@ -15,14 +15,14 @@
   <div class="app-container">
 
     <!-- Navbar -->
-    <header class="navbar-glass">
+    <header class="navbar-apple">
       <div class="brand-group">
         <div class="brand-logo">
           <i class="fa-solid fa-brain-circuit"></i>
         </div>
         <div class="brand-meta">
           <div class="brand-title-row">
-            <span class="brand-name">ASCEND <span class="text-gradient">RECONCILER</span></span>
+            <span class="brand-name">ASCEND <span>RECONCILER</span></span>
             <span class="pill-version">MVP v1.0</span>
           </div>
           <p class="brand-subtitle">AI-Driven Multi-Source Learning Path Reconciliation & Deterministic Audit Engine</p>
@@ -31,7 +31,7 @@
 
       <div class="nav-actions">
         <div class="learner-selector-wrapper">
-          <i class="fa-solid fa-user-graduate text-cyan"></i>
+          <i class="fa-solid fa-user-graduate" style="color: #0071e3;"></i>
           <span class="selector-label">Learner:</span>
           <select id="userSelector" class="learner-dropdown">
             <option value="student_101">student_101 (Demo Profile)</option>
@@ -46,14 +46,14 @@
 
         <div class="status-badge-live">
           <span class="live-dot"></span>
-          <span>Deterministic Engine Active</span>
+          <span>Deterministic & Live</span>
         </div>
 
-        <button class="btn btn-glass-cyan" onclick="openGuideModal()">
-          <i class="fa-solid fa-circle-question"></i> How It Works & Guide
+        <button class="btn btn-secondary" onclick="openGuideModal()">
+          <i class="fa-solid fa-circle-question" style="color: #0071e3;"></i> How It Works & Guide
         </button>
 
-        <button id="btnReplayStream" class="btn btn-glass-indigo">
+        <button id="btnReplayStream" class="btn btn-primary">
           <i class="fa-solid fa-rotate-right"></i> Replay Stream
         </button>
       </div>
@@ -68,14 +68,14 @@
         <div class="hero-text-block">
           <h3>What does this system do?</h3>
           <p>
-            When students learn on multiple platforms (mobile app, classroom proctored exams, web chatbots), data conflicts frequently occur (e.g. mobile says <em>passed</em>, chatbot says <em>failed</em>). This engine uses <strong>source reliability weighting, curriculum prerequisites, and confidence tiebreakers</strong> to automatically compute the true learning path with a 100% replayable audit trail.
+            When learners study across multiple devices (mobile apps, classroom proctored exams, web chatbots), data conflicts frequently arise (e.g. mobile says <em>passed</em>, chatbot says <em>failed</em>). This engine uses <strong>source reliability weighting, curriculum prerequisites, and confidence tiebreakers</strong> to deterministically compute the true learning path with a 100% replayable audit trail.
           </p>
         </div>
       </div>
       <div class="hero-stepper">
-        <div class="step-chip"><span class="step-num">1</span> Pick a Learner at top</div>
+        <div class="step-chip"><span class="step-num">1</span> Select a Learner at top</div>
         <i class="fa-solid fa-arrow-right step-arrow"></i>
-        <div class="step-chip"><span class="step-num">2</span> Click a 1-Click Scenario on left</div>
+        <div class="step-chip"><span class="step-num">2</span> Click a 1-Click Scenario on the left</div>
         <i class="fa-solid fa-arrow-right step-arrow"></i>
         <div class="step-chip"><span class="step-num">3</span> Watch DAG nodes update & inspect Audit Diff below</div>
       </div>
@@ -131,10 +131,10 @@
       <aside class="workspace-sidebar">
 
         <!-- 1-Click Edge Scenarios -->
-        <div class="card-glass">
+        <div class="card-apple">
           <div class="card-header-row">
             <div class="card-header-left">
-              <i class="fa-solid fa-bolt-lightning text-cyan"></i>
+              <i class="fa-solid fa-bolt-lightning text-cyan" style="font-size: 18px;"></i>
               <div>
                 <h4>Interactive Conflict Scenarios</h4>
                 <p class="card-subtitle">Simulate real-world hybrid ed-tech edge cases</p>
@@ -201,10 +201,10 @@
         </div>
 
         <!-- Custom Event Form -->
-        <div class="card-glass">
+        <div class="card-apple">
           <div class="card-header-row">
             <div class="card-header-left">
-              <i class="fa-solid fa-paper-plane text-purple"></i>
+              <i class="fa-solid fa-paper-plane text-purple" style="font-size: 18px;"></i>
               <div>
                 <h4>Custom Event Ingestion</h4>
                 <p class="card-subtitle">Emit raw learning telemetry into engine</p>
@@ -272,21 +272,21 @@
                   <label for="fConfidence">Confidence Score</label>
                   <span id="confDisplay" class="slider-badge">0.95</span>
                 </div>
-                <input type="range" id="fConfidence" min="0" max="1" step="0.05" value="0.95" oninput="document.getElementById('confDisplay').innerText=this.value">
+                <input type="range" id="fConfidence" min="0" max="1" step="0.05" value="0.95" oninput="document.getElementById('confDisplay').innerText=this.value" style="accent-color: #0071e3;">
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary-gradient btn-block">
+            <button type="submit" class="btn btn-primary btn-block">
               <i class="fa-solid fa-satellite-dish"></i> Ingest & Reconcile Event
             </button>
           </form>
         </div>
 
         <!-- Simulated AI Chatbot -->
-        <div class="card-glass">
+        <div class="card-apple">
           <div class="card-header-row">
             <div class="card-header-left">
-              <i class="fa-solid fa-robot text-cyan"></i>
+              <i class="fa-solid fa-robot text-cyan" style="font-size: 18px;"></i>
               <div>
                 <h4>AI Tutor Simulator</h4>
                 <p class="card-subtitle">Generates live reconciled telemetry from chat</p>
@@ -306,7 +306,7 @@
 
           <div class="chat-input-bar">
             <input type="text" id="chatInput" placeholder="Type a message to AI Tutor...">
-            <button id="btnChatSend" class="btn btn-primary-gradient btn-icon">
+            <button id="btnChatSend" class="btn btn-primary btn-icon">
               <i class="fa-solid fa-paper-plane"></i>
             </button>
           </div>
@@ -318,13 +318,13 @@
       <main class="workspace-main">
 
         <!-- Reconstructed Learning Path DAG Visualizer -->
-        <div class="card-glass">
+        <div class="card-apple">
           <div class="card-header-row">
             <div class="card-header-left">
-              <i class="fa-solid fa-network-wired text-cyan"></i>
+              <i class="fa-solid fa-network-wired text-cyan" style="font-size: 18px;"></i>
               <div>
                 <h4>Reconstructed Learning Path DAG</h4>
-                <p class="card-subtitle">Learner Profile: <strong id="activeUserBadge" class="text-cyan-glow">student_101</strong></p>
+                <p class="card-subtitle">Learner Profile: <strong id="activeUserBadge" style="color: #0071e3;">student_101</strong></p>
               </div>
             </div>
 
@@ -352,10 +352,10 @@
         </div>
 
         <!-- Deterministic Audit Trail & Resolution Inspector -->
-        <div class="card-glass">
+        <div class="card-apple">
           <div class="card-header-row">
             <div class="card-header-left">
-              <i class="fa-solid fa-clipboard-list text-purple"></i>
+              <i class="fa-solid fa-clipboard-list text-purple" style="font-size: 18px;"></i>
               <div>
                 <h4>Deterministic Audit Trail & Resolution Stream</h4>
                 <p class="card-subtitle">Immutable chronological trace of reconciliation logic, source arbitration & state diffs</p>
@@ -409,7 +409,7 @@
         
         <!-- Tab 1: About -->
         <div id="guideSectionAbout">
-          <h4 class="modal-section-title text-cyan">The Real-World Ed-Tech Problem</h4>
+          <h4 class="modal-section-title" style="color: #0071e3;">The Real-World Ed-Tech Problem</h4>
           <p class="modal-p">
             In modern hybrid educational platforms, students interact with multiple decoupled systems at different times: mobile quiz apps on transit, classroom proctored exams, voice tutoring sessions, and web chatbots.
           </p>
@@ -424,7 +424,7 @@
 
         <!-- Tab 2: How to Use -->
         <div id="guideSectionHowTo" style="display: none;">
-          <h4 class="modal-section-title text-purple">Step-by-Step Testing Walkthrough:</h4>
+          <h4 class="modal-section-title" style="color: #af52de;">Step-by-Step Testing Walkthrough:</h4>
           <ol class="modal-step-list">
             <li>
               <strong>1. Select a Learner Profile:</strong> Choose any learner from the top navigation bar (e.g. <code>student_101</code>, <code>alice_01</code>, <code>bob_02</code>).
@@ -454,7 +454,7 @@
 
         <!-- Tab 3: Rules -->
         <div id="guideSectionRules" style="display: none;">
-          <h4 class="modal-section-title text-emerald">Deterministic Arbitration Hierarchy</h4>
+          <h4 class="modal-section-title" style="color: #34c759;">Deterministic Arbitration Hierarchy</h4>
           
           <table class="modal-rules-table">
             <thead>
@@ -467,27 +467,27 @@
             <tbody>
               <tr>
                 <td>??? In-Classroom Device / Proctored Exam</td>
-                <td style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-weight: bold;">1.00 (Highest)</td>
+                <td style="color: #248a3d; font-family: 'JetBrains Mono', monospace; font-weight: bold;">1.00 (Highest)</td>
                 <td>Supercedes all remote client signals</td>
               </tr>
               <tr>
                 <td>?? Mobile App</td>
-                <td style="color: #06b6d4; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.90</td>
+                <td style="color: #0071e3; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.90</td>
                 <td>Supercedes web chatbots & voice sessions</td>
               </tr>
               <tr>
                 <td>?? Web Portal</td>
-                <td style="color: #8b5cf6; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.80</td>
+                <td style="color: #af52de; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.80</td>
                 <td>Standard web assessment submissions</td>
               </tr>
               <tr>
                 <td>?? Web Chatbot / AI Tutor</td>
-                <td style="color: #f59e0b; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.70</td>
+                <td style="color: #ff9500; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.70</td>
                 <td>Conversational tutoring signals</td>
               </tr>
               <tr>
                 <td>??? Voice Session</td>
-                <td style="color: #ef4444; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.60</td>
+                <td style="color: #ff3b30; font-family: 'JetBrains Mono', monospace; font-weight: bold;">0.60</td>
                 <td>Voice practice & recitation signals</td>
               </tr>
             </tbody>
@@ -503,7 +503,7 @@
 
       <!-- Modal Footer -->
       <div class="modal-footer">
-        <button class="btn btn-primary-gradient btn-sm" onclick="closeGuideModal()">Got it, let's explore! ??</button>
+        <button class="btn btn-primary btn-sm" onclick="closeGuideModal()">Got it, let's explore! ??</button>
       </div>
 
     </div>
