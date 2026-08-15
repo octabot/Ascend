@@ -1,4 +1,4 @@
-﻿# AI-Driven Learning Path Reconciliation System
+# AI-Driven Learning Path Reconciliation System
 
 An enterprise-grade, deterministic, conflict-resolving learning path reconstruction engine for hybrid educational platforms.
 
@@ -203,11 +203,30 @@ py cli.py run-fixtures
 
 To use an external MySQL instance instead of the default SQLite:
 1. Initialize the database schema:
-   ```bash
-   mysql -u root -p < schema.sql
+   ```powershell
+   Get-Content schema.sql | mysql -u root -p
    ```
 2. Set the environment variable:
-   ```bash
+   ```powershell
    $env:DATABASE_URL="mysql+pymysql://root:password@localhost:3306/ascend_db"
    ```
 3. Run the application as usual.
+
+---
+
+## 📬 Contact Us & Support
+
+For queries, contributions, or technical support regarding the Ascend Reconciliation System:
+
+- **Repository**: [https://github.com/octabot/Ascend](https://github.com/octabot/Ascend)
+- **Issue Tracker**: [https://github.com/octabot/Ascend/issues](https://github.com/octabot/Ascend/issues)
+- **Project Lead / Team**: Ascend Ed-Tech Development Team
+- **Email**: `support@ascend-edtech.org` / `contact@ascend.io`
+
+---
+
+## 📄 License & Legal Notice
+
+© 2026 **Ascend Ed-Tech Systems**. All Rights Reserved.
+
+*Unauthorized copying, modification, distribution, or commercial exploitation of this software and associated documentation files without express written permission is strictly prohibited.*
