@@ -3,184 +3,260 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ascend | AI-Driven Learning Path Reconciliation Engine</title>
+  <title>Ascend | AI Learning Path Reconciliation System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-container">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="brand">
-        <div class="logo-icon">▲</div>
-        <div class="brand-text">
+  <div class="app-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-brain-circuit"></i>
+        </div>
+        <div class="brand-info">
           <h1>ASCEND <span>RECONCILER</span></h1>
-          <p>AI-Driven Learning Path Reconciliation & Deterministic Audit Engine</p>
+          <p class="tagline">AI-Driven Multi-Source Learning Path Reconciliation & Audit Engine</p>
         </div>
       </div>
-      <div class="header-actions">
-        <div class="status-pill online">
-          <span class="status-dot"></span> System Online & Deterministic
+      <div class="nav-controls">
+        <div class="system-status-badge">
+          <span class="pulse-indicator"></span>
+          <span>Engine Deterministic & Active</span>
         </div>
-        <button id="btnReplayAll" class="btn btn-secondary">
-          <span class="icon">↺</span> Replay Event Stream
+        <button id="btnReplayStream" class="btn btn-secondary">
+          <i class="fa-solid fa-rotate-right"></i> Deterministic Replay
         </button>
+      </div>
+    </nav>
+
+    <!-- Top KPI Metrics -->
+    <header class="stats-overview">
+      <div class="stat-box">
+        <div class="stat-icon purple"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-data">
+          <div class="stat-title">Active Learners</div>
+          <div class="stat-number" id="statLearners">0</div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon cyan"><i class="fa-solid fa-diagram-project"></i></div>
+        <div class="stat-data">
+          <div class="stat-title">Curriculum DAG Nodes</div>
+          <div class="stat-number" id="statNodes">0</div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-data">
+          <div class="stat-title">Conflicts Resolved</div>
+          <div class="stat-number highlight-amber" id="statConflicts">0</div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="stat-data">
+          <div class="stat-title">Deterministic Audits</div>
+          <div class="stat-number highlight-green" id="statAudits">0</div>
+        </div>
       </div>
     </header>
 
-    <!-- Top Metrics Overview -->
-    <section class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-label">Active Users Tracked</div>
-        <div class="metric-val" id="metricUsers">--</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Curriculum Nodes</div>
-        <div class="metric-val" id="metricSkills">--</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Conflicts Resolved</div>
-        <div class="metric-val highlight" id="metricConflicts">--</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Audit Log Count</div>
-        <div class="metric-val" id="metricAudits">--</div>
-      </div>
-    </section>
-
-    <!-- Main Workspace Split -->
-    <main class="workspace-grid">
-      <!-- Left Column: Controls & Ingestion -->
-      <div class="panel control-panel">
-        <div class="panel-header">
-          <h2>⚡ Event Ingestion & Scenarios</h2>
-          <span class="badge">POST /events</span>
-        </div>
-
-        <div class="preset-scenarios">
-          <label>Quick Edge-Case Scenarios:</label>
-          <div class="scenario-btn-group">
-            <button class="btn btn-chip" onclick="loadFixture('normal')">1. Normal Flow</button>
-            <button class="btn btn-chip" onclick="loadFixture('source_conflict')">2. Source Conflict</button>
-            <button class="btn btn-chip" onclick="loadFixture('tiebreaker')">3. Score Tiebreaker</button>
-            <button class="btn btn-chip" onclick="loadFixture('prereq_violation')">4. Prereq Violation</button>
-            <button class="btn btn-chip" onclick="loadFixture('duplicate')">5. Duplicate Event</button>
-            <button class="btn btn-chip" onclick="loadFixture('late_arrival')">6. Late Arrival</button>
+    <!-- Main Grid Workspace -->
+    <div class="main-layout">
+      <!-- Left Column: Ingestion Controls & Scenarios -->
+      <aside class="sidebar-col">
+        <!-- Quick Scenario Runner -->
+        <section class="card scenario-card">
+          <div class="card-title-row">
+            <h3><i class="fa-solid fa-bolt-lightning text-cyan"></i> Edge-Case Scenarios</h3>
+            <span class="badge badge-subtle">1-Click Runner</span>
           </div>
-        </div>
-
-        <form id="eventForm" class="custom-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label>User ID</label>
-              <input type="text" id="inpUserId" value="student_101" required>
-            </div>
-            <div class="form-group">
-              <label>Target Skill</label>
-              <select id="inpSkillId" required></select>
-            </div>
+          <p class="card-desc">Inject multi-source conflicting events to test deterministic resolution algorithms:</p>
+          
+          <div class="scenario-grid">
+            <button class="scenario-btn" onclick="runScenario('normal')">
+              <span class="sc-num">1</span>
+              <div class="sc-content">
+                <strong>Sequential Flow</strong>
+                <small>Valid progression</small>
+              </div>
+            </button>
+            <button class="scenario-btn" onclick="runScenario('source_conflict')">
+              <span class="sc-num">2</span>
+              <div class="sc-content">
+                <strong>Source Conflict</strong>
+                <small>Classroom vs Mobile vs Bot</small>
+              </div>
+            </button>
+            <button class="scenario-btn" onclick="runScenario('tiebreaker')">
+              <span class="sc-num">3</span>
+              <div class="sc-content">
+                <strong>Confidence Tiebreak</strong>
+                <small>Same source, diff score</small>
+              </div>
+            </button>
+            <button class="scenario-btn" onclick="runScenario('prereq_violation')">
+              <span class="sc-num">4</span>
+              <div class="sc-content">
+                <strong>Prereq Violation</strong>
+                <small>Skipping prerequisite skill</small>
+              </div>
+            </button>
+            <button class="scenario-btn" onclick="runScenario('duplicate')">
+              <span class="sc-num">5</span>
+              <div class="sc-content">
+                <strong>Duplicate Event</strong>
+                <small>Idempotent SHA-256 test</small>
+              </div>
+            </button>
+            <button class="scenario-btn" onclick="runScenario('late_arrival')">
+              <span class="sc-num">6</span>
+              <div class="sc-content">
+                <strong>Out-Of-Order Event</strong>
+                <small>Late arrival older signal</small>
+              </div>
+            </button>
           </div>
+        </section>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label>Source Type</label>
-              <select id="inpSourceId" required>
-                <option value="in_classroom">In-Classroom Device (1.0)</option>
-                <option value="mobile_app" selected>Mobile App (0.9)</option>
-                <option value="web_portal">Web Portal (0.8)</option>
-                <option value="web_chatbot">Web Chatbot (0.7)</option>
-                <option value="voice_session">Voice Session (0.6)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Activity Type</label>
-              <select id="inpActivityType" required>
-                <option value="quiz">Quiz Submission</option>
-                <option value="chatbot">Chatbot Session</option>
-                <option value="voice">Voice Interaction</option>
-                <option value="classroom">Classroom Proctored</option>
-              </select>
-            </div>
+        <!-- Custom Event Submission Form -->
+        <section class="card form-card">
+          <div class="card-title-row">
+            <h3><i class="fa-solid fa-paper-plane text-purple"></i> Ingest Learning Event</h3>
+            <span class="badge badge-api">POST /events</span>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label>Progress Status</label>
-              <select id="inpProgressStatus" required>
-                <option value="completed" selected>Completed</option>
-                <option value="in_progress">In Progress</option>
-                <option value="failed">Failed</option>
-              </select>
+          <form id="ingestForm">
+            <div class="form-grid">
+              <div class="form-item">
+                <label for="fUser">Learner User ID</label>
+                <input type="text" id="fUser" value="student_101" required>
+              </div>
+              <div class="form-item">
+                <label for="fSkill">Target Skill</label>
+                <select id="fSkill" required></select>
+              </div>
             </div>
-            <div class="form-group">
-              <label>Confidence (0.0 - 1.0)</label>
-              <input type="number" id="inpConfidence" min="0.0" max="1.0" step="0.05" value="0.95" required>
+
+            <div class="form-grid">
+              <div class="form-item">
+                <label for="fSource">Source Platform (Reliability Weight)</label>
+                <select id="fSource" required>
+                  <option value="in_classroom">Classroom Proctored (Weight: 1.0)</option>
+                  <option value="mobile_app" selected>Mobile App (Weight: 0.9)</option>
+                  <option value="web_portal">Web Portal (Weight: 0.8)</option>
+                  <option value="web_chatbot">Web Chatbot (Weight: 0.7)</option>
+                  <option value="voice_session">Voice Session (Weight: 0.6)</option>
+                </select>
+              </div>
+              <div class="form-item">
+                <label for="fActivity">Activity Type</label>
+                <select id="fActivity" required>
+                  <option value="quiz">Quiz Assessment</option>
+                  <option value="chatbot">Chatbot Tutoring</option>
+                  <option value="voice">Voice Interaction</option>
+                  <option value="classroom">In-Person Classroom</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-item">
+                <label for="fStatus">Progress Status</label>
+                <select id="fStatus" required>
+                  <option value="completed" selected>Completed</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+              <div class="form-item">
+                <label for="fConfidence">Confidence Score (0.0 - 1.0)</label>
+                <input type="number" id="fConfidence" min="0" max="1" step="0.05" value="0.95" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fa-solid fa-satellite-dish"></i> Ingest & Reconcile Event
+            </button>
+          </form>
+        </section>
+
+        <!-- Simulated AI Chatbot -->
+        <section class="card chatbot-card">
+          <div class="card-title-row">
+            <h3><i class="fa-solid fa-robot text-cyan"></i> AI Tutor Simulator</h3>
+            <span class="badge badge-live">Live Generator</span>
+          </div>
+          <div class="chat-thread" id="chatThread">
+            <div class="chat-msg bot">
+              <i class="fa-solid fa-robot"></i>
+              <div class="msg-bubble">
+                Hello! Tell me about your learning activity (e.g. "I mastered Basic Algebra" or "I struggled with Calculus"), and I'll generate a real-time reconciled event!
+              </div>
             </div>
           </div>
-
-          <button type="submit" class="btn btn-primary btn-block">
-            🚀 Submit Learning Event
-          </button>
-        </form>
-
-        <hr class="divider">
-
-        <!-- Simulated AI Chatbot Section -->
-        <div class="chatbot-section">
-          <div class="panel-header-sm">
-            <h3>💬 Simulated AI Tutor Chatbot</h3>
-            <span class="badge-sm">Dynamic Event Generator</span>
+          <div class="chat-input-bar">
+            <input type="text" id="chatInput" placeholder="Type a message to AI Tutor...">
+            <button id="btnChatSend" class="btn btn-primary btn-icon"><i class="fa-solid fa-arrow-up"></i></button>
           </div>
-          <div class="chat-box" id="chatBox">
-            <div class="chat-bubble ai">
-              Hello! I'm your AI Tutor. Tell me how your learning session went, and I'll generate a real-time progress event.
-            </div>
-          </div>
-          <div class="chat-input-row">
-            <input type="text" id="chatInput" placeholder="e.g. 'I passed Basic Algebra with high confidence!'">
-            <button id="btnSendChat" class="btn btn-sm btn-primary">Send</button>
-          </div>
-        </div>
-      </div>
+        </section>
+      </aside>
 
-      <!-- Right Column: Visual Learning Path & Audit Logs -->
-      <div class="display-column">
-        <!-- Reconstructed Learning Path DAG -->
-        <div class="panel">
-          <div class="panel-header">
+      <!-- Right Column: Visual DAG Graph & Audit Log Inspector -->
+      <main class="content-col">
+        <!-- Learning Path Visualizer DAG -->
+        <section class="card dag-visualizer-card">
+          <div class="card-title-row">
             <div>
-              <h2>🧭 Reconstructed Learning Path DAG</h2>
-              <p class="subtitle">Stateful representation for: <strong id="currentUserLabel">student_101</strong></p>
+              <h3><i class="fa-solid fa-network-wired text-cyan"></i> Reconstructed Learning Path DAG</h3>
+              <p class="sub-text">Current learner profile: <strong id="activeUserBadge" class="user-highlight">student_101</strong></p>
             </div>
-            <button class="btn btn-outline-sm" onclick="refreshUserData()">Refresh Path</button>
-          </div>
-
-          <div class="dag-container" id="dagContainer">
-            <!-- Dynamically populated skill nodes -->
-          </div>
-        </div>
-
-        <!-- Conflict & Audit Log Trail -->
-        <div class="panel audit-panel">
-          <div class="panel-header">
-            <h2>📜 Deterministic Audit Trail & Conflict Resolution Log</h2>
-            <div class="filter-controls">
-              <button class="btn btn-chip active" id="btnFilterAll" onclick="filterLogs('ALL')">All Logs</button>
-              <button class="btn btn-chip" id="btnFilterConflicts" onclick="filterLogs('CONFLICTS')">Conflicts Only</button>
+            <div class="dag-actions">
+              <div class="dag-legend">
+                <span class="leg-item"><span class="dot dot-completed"></span> Completed</span>
+                <span class="leg-item"><span class="dot dot-progress"></span> In Progress</span>
+                <span class="leg-item"><span class="dot dot-failed"></span> Failed</span>
+                <span class="leg-item"><span class="dot dot-notstarted"></span> Not Started</span>
+              </div>
+              <button class="btn btn-outline" onclick="loadUserData()"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
             </div>
           </div>
 
-          <div class="audit-stream" id="auditStream">
-            <div class="empty-state">No events processed yet. Ingest an event or select a scenario to start!</div>
+          <div class="dag-grid" id="dagNodesContainer">
+            <!-- Populated via JavaScript -->
           </div>
-        </div>
-      </div>
-    </main>
+        </section>
+
+        <!-- Audit Trail & Conflict Resolution Inspector -->
+        <section class="card audit-card">
+          <div class="card-title-row">
+            <div>
+              <h3><i class="fa-solid fa-clipboard-list text-purple"></i> Deterministic Audit Trail & Resolution Stream</h3>
+              <p class="sub-text">Immutable record of reconciliation decisions, source arbitration, and state diffs</p>
+            </div>
+            <div class="filter-tabs">
+              <button class="filter-tab active" id="tabAll" onclick="setLogFilter('ALL')">All Audits</button>
+              <button class="filter-tab" id="tabConflicts" onclick="setLogFilter('CONFLICTS')">Conflicts Only</button>
+            </div>
+          </div>
+
+          <div class="audit-list" id="auditList">
+            <div class="loading-placeholder">
+              <i class="fa-solid fa-spinner fa-spin"></i> Loading audit logs...
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
 
   <script src="app.js"></script>
 </body>

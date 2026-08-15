@@ -14,7 +14,7 @@ from src.models import User, Event, LearningPath, Conflict, AuditLog, SkillPrere
 from src.engine import ReconciliationEngine, SOURCE_RELIABILITY
 
 app = FastAPI(
-    title="AI-Driven Learning Path Reconciliation System",
+    title="Ascend | AI-Driven Learning Path Reconciliation System",
     description="Deterministic conflict resolution engine and auditable learning path reconciler for hybrid educational platforms.",
     version="1.0.0"
 )
@@ -27,18 +27,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Startup event to ensure schema and seed data are ready
 @app.on_event("startup")
 def on_startup():
     init_db()
 
 class EventInput(BaseModel):
     userId: str = Field(..., example="student_101")
-    activityType: str = Field(..., example="quiz") # chatbot | quiz | voice | classroom
+    activityType: str = Field(..., example="quiz")
     timestamp: str = Field(..., example="2026-08-15T12:00:00Z")
     skillId: str = Field(..., example="MATH_01")
     confidenceScore: float = Field(..., ge=0.0, le=1.0, example=0.95)
-    progressStatus: str = Field(..., example="completed") # in_progress | completed | failed
+    progressStatus: str = Field(..., example="completed")
     sourceId: str = Field(..., example="mobile_app")
 
 class ReplayRequest(BaseModel):
@@ -46,7 +45,7 @@ class ReplayRequest(BaseModel):
 
 class ChatbotSimulationRequest(BaseModel):
     userId: str = Field(default="student_101")
-    message: str = Field(..., example="I just finished the basic algebra quiz with great confidence!")
+    message: str = Field(..., example="I just finished basic algebra with high accuracy!")
     targetSkillId: Optional[str] = "MATH_02"
 
 @app.post("/events", summary="Ingest learning event and reconcile conflicts")
@@ -147,17 +146,29 @@ def get_skills(db: Session = Depends(get_db)):
 def get_source_weights():
     return SOURCE_RELIABILITY
 
+@app.get("/stats", summary="Get system overview metrics")
+def get_stats(db: Session = Depends(get_db)):
+    unique_users = db.query(User).count()
+    events_count = db.query(Event).count()
+    conflicts_count = db.query(Conflict).count()
+    audits_count = db.query(AuditLog).count()
+    return {
+        "users": max(unique_users, 1),
+        "events": events_count,
+        "conflicts": conflicts_count,
+        "audits": audits_count
+    }
+
 @app.post("/simulate/chatbot", summary="Simulate AI Chatbot conversation emitting an event")
 def simulate_chatbot(req: ChatbotSimulationRequest, response: Response, db: Session = Depends(get_db)):
     msg_lower = req.message.lower()
     
-    # Infer progress and confidence based on message content
-    if "fail" in msg_lower or "stuck" in msg_lower or "hard" in msg_lower or "couldn't" in msg_lower:
+    if "fail" in msg_lower or "stuck" in msg_lower or "hard" in msg_lower or "couldn't" in msg_lower or "wrong" in msg_lower:
         progress = "failed"
         conf = 0.85
-    elif "finish" in msg_lower or "completed" in msg_lower or "done" in msg_lower or "passed" in msg_lower:
+    elif "finish" in msg_lower or "completed" in msg_lower or "done" in msg_lower or "passed" in msg_lower or "solved" in msg_lower:
         progress = "completed"
-        conf = 0.90
+        conf = 0.92
     else:
         progress = "in_progress"
         conf = 0.75
@@ -165,7 +176,7 @@ def simulate_chatbot(req: ChatbotSimulationRequest, response: Response, db: Sess
     event_payload = {
         "userId": req.userId,
         "activityType": "chatbot",
-        "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "skillId": req.targetSkillId or "MATH_02",
         "confidenceScore": conf,
         "progressStatus": progress,
@@ -176,17 +187,25 @@ def simulate_chatbot(req: ChatbotSimulationRequest, response: Response, db: Sess
     status_code, result = engine.process_event(event_payload)
     response.status_code = status_code
     return {
-        "chatbotReply": f"I processed your note: '{req.message}'. Logged learning event with progress '{progress}' (confidence: {conf}).",
+        "chatbotReply": f"Got it! I analyzed your input: \"{req.message}\". Reconciled with skill {req.targetSkillId} -> status: '{progress}' (confidence: {conf}).",
         "generatedEvent": event_payload,
         "reconciliationResult": result
     }
 
-# Mount static folder for interactive dashboard
+# Mount static folder
 if os.path.exists("static"):
-    app.mount("/dashboard", StaticFiles(directory="static", html=True), name="static")
+    app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.get("/styles.css")
+def get_css():
+    return FileResponse("static/styles.css")
+
+@app.get("/app.js")
+def get_js():
+    return FileResponse("static/app.js")
 
 @app.get("/")
 def root():
     if os.path.exists("static/index.html"):
         return FileResponse("static/index.html")
-    return {"message": "AI-Driven Learning Path Reconciliation System API is running. Go to /docs for Swagger UI."}
+    return {"message": "AI-Driven Learning Path Reconciliation System"}

@@ -1,10 +1,9 @@
-﻿let currentUserId = "student_101";
-let allSkills = [];
-let allAuditLogs = [];
-let activeLogFilter = "ALL";
+﻿let currentLearner = "student_101";
+let curriculumSkills = [];
+let cachedAuditLogs = [];
+let currentLogFilter = "ALL";
 
-// Preset fixture events for instant interactive testing in UI
-const FIXTURE_SCENARIOS = {
+const SCENARIOS = {
   normal: [
     { userId: "student_101", skillId: "MATH_01", sourceId: "mobile_app", activityType: "quiz", progressStatus: "completed", confidenceScore: 0.95 },
     { userId: "student_101", skillId: "MATH_02", sourceId: "mobile_app", activityType: "quiz", progressStatus: "completed", confidenceScore: 0.92 },
@@ -32,105 +31,101 @@ const FIXTURE_SCENARIOS = {
   ]
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  initApp();
-  setupEventListeners();
+document.addEventListener("DOMContentLoaded", async () => {
+  await fetchCurriculum();
+  await loadUserData();
+  await fetchAuditLogs();
+  await refreshStats();
+  bindFormHandlers();
 });
 
-async function initApp() {
-  await fetchSkills();
-  await refreshUserData();
-  await refreshMetrics();
-  await fetchAuditLogs();
-}
-
-function setupEventListeners() {
-  const form = document.getElementById("eventForm");
+function bindFormHandlers() {
+  const form = document.getElementById("ingestForm");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const payload = {
-      userId: document.getElementById("inpUserId").value.trim(),
-      skillId: document.getElementById("inpSkillId").value,
-      sourceId: document.getElementById("inpSourceId").value,
-      activityType: document.getElementById("inpActivityType").value,
-      progressStatus: document.getElementById("inpProgressStatus").value,
-      confidenceScore: parseFloat(document.getElementById("inpConfidence").value),
+      userId: document.getElementById("fUser").value.trim(),
+      skillId: document.getElementById("fSkill").value,
+      sourceId: document.getElementById("fSource").value,
+      activityType: document.getElementById("fActivity").value,
+      progressStatus: document.getElementById("fStatus").value,
+      confidenceScore: parseFloat(document.getElementById("fConfidence").value),
       timestamp: new Date().toISOString()
     };
-    currentUserId = payload.userId;
-    document.getElementById("currentUserLabel").innerText = currentUserId;
-
-    await submitEventPayload(payload);
+    currentLearner = payload.userId;
+    document.getElementById("activeUserBadge").innerText = currentLearner;
+    await submitLearningEvent(payload);
   });
 
-  document.getElementById("btnReplayAll").addEventListener("click", triggerReplay);
-  document.getElementById("btnSendChat").addEventListener("click", sendChatbotMessage);
+  document.getElementById("btnReplayStream").addEventListener("click", triggerReplay);
+  document.getElementById("btnChatSend").addEventListener("click", handleChatSend);
   document.getElementById("chatInput").addEventListener("keypress", (e) => {
-    if (e.key === "Enter") sendChatbotMessage();
+    if (e.key === "Enter") handleChatSend();
   });
 }
 
-async function fetchSkills() {
+async function fetchCurriculum() {
   try {
     const res = await fetch("/skills");
-    allSkills = await res.json();
-    const select = document.getElementById("inpSkillId");
+    curriculumSkills = await res.json();
+    const select = document.getElementById("fSkill");
     select.innerHTML = "";
-    allSkills.forEach(s => {
+    curriculumSkills.forEach(s => {
       const opt = document.createElement("option");
       opt.value = s.skillId;
-      opt.innerText = `${s.skillId}: ${s.skillName} (${s.category})`;
+      opt.innerText = `${s.skillId} - ${s.skillName} (${s.category})`;
       select.appendChild(opt);
     });
-    document.getElementById("metricSkills").innerText = allSkills.length;
+    document.getElementById("statNodes").innerText = curriculumSkills.length;
   } catch (err) {
-    console.error("Error loading skills:", err);
+    console.error("Failed to load skills:", err);
   }
 }
 
-async function refreshUserData() {
-  const userId = document.getElementById("inpUserId").value.trim() || currentUserId;
-  document.getElementById("currentUserLabel").innerText = userId;
+async function loadUserData() {
+  const userId = document.getElementById("fUser").value.trim() || currentLearner;
+  currentLearner = userId;
+  document.getElementById("activeUserBadge").innerText = currentLearner;
 
   try {
     const res = await fetch(`/learning-path/${userId}`);
     const data = await res.json();
-    renderDAG(data.learningPath || []);
+    renderDAGNodes(data.learningPath || []);
   } catch (err) {
-    console.error("Error refreshing learning path:", err);
+    console.error("Error refreshing DAG:", err);
   }
 }
 
-function renderDAG(userPaths) {
-  const container = document.getElementById("dagContainer");
+function renderDAGNodes(userNodes) {
+  const container = document.getElementById("dagNodesContainer");
   container.innerHTML = "";
 
-  const pathMap = {};
-  userPaths.forEach(p => { pathMap[p.skillId] = p; });
+  const userPathMap = {};
+  userNodes.forEach(n => { userPathMap[n.skillId] = n; });
 
-  allSkills.forEach(skill => {
-    const userStatus = pathMap[skill.skillId]?.status || "not_started";
-    const version = pathMap[skill.skillId]?.version || 0;
-    const prereq = skill.prerequisiteId ? `Prereq: ${skill.prerequisiteId}` : "Root Skill";
+  curriculumSkills.forEach(skill => {
+    const userStatus = userPathMap[skill.skillId]?.status || "not_started";
+    const version = userPathMap[skill.skillId]?.version || 0;
+    const prereq = skill.prerequisiteId ? `Prereq: ${skill.prerequisiteId}` : "Root Skill (No Prereqs)";
 
-    const node = document.createElement("div");
-    node.className = `dag-node ${userStatus}`;
-    node.innerHTML = `
-      <div class="dag-node-header">
-        <span class="dag-skill-id">${skill.skillId}</span>
-        <span class="status-tag ${userStatus}">${userStatus.replace('_', ' ')}</span>
+    const nodeEl = document.createElement("div");
+    nodeEl.className = `dag-item ${userStatus}`;
+    nodeEl.innerHTML = `
+      <div class="dag-top">
+        <span class="dag-id">${skill.skillId}</span>
+        <span class="status-pill ${userStatus}">${userStatus.replace('_', ' ')}</span>
       </div>
-      <div class="dag-skill-name">${skill.skillName}</div>
-      <div class="dag-meta">
-        <span class="prereq-badge">${prereq}</span>
-        <span>v${version}</span>
+      <div class="dag-title">${skill.skillName}</div>
+      <div class="dag-footer">
+        <span class="prereq-link">${prereq}</span>
+        <span class="version-tag">v${version}</span>
       </div>
     `;
-    container.appendChild(node);
+    container.appendChild(nodeEl);
   });
 }
 
-async function submitEventPayload(payload) {
+async function submitLearningEvent(payload) {
   try {
     const res = await fetch("/events", {
       method: "POST",
@@ -140,98 +135,104 @@ async function submitEventPayload(payload) {
     const data = await res.json();
 
     if (res.status === 200) {
-      showToast(`Event Accepted: ${data.effectiveStatus || 'processed'}`);
+      if (data.status === "accepted_idempotent") {
+        spawnToast(`⚡ Idempotent Duplicate: Event recognized without state mutation.`);
+      } else {
+        spawnToast(`✅ Event Accepted: Skill marked '${data.effectiveStatus}'`);
+      }
     } else if (res.status === 409) {
-      showToast(`Conflict Resolved: ${data.resolution || 'Resolved'}`);
+      spawnToast(`⚠️ Conflict Resolved: ${data.resolution || 'Resolved by Engine'}`);
     } else {
-      showToast(`Error (${res.status}): ${data.message || 'Failed'}`);
+      spawnToast(`❌ Error (${res.status}): ${data.message}`);
     }
 
-    await refreshUserData();
+    await loadUserData();
     await fetchAuditLogs();
-    await refreshMetrics();
+    await refreshStats();
   } catch (err) {
-    showToast(`Network Error: ${err.message}`);
+    spawnToast(`Network Exception: ${err.message}`);
   }
 }
 
-async function loadFixture(scenarioKey) {
-  const scenario = FIXTURE_SCENARIOS[scenarioKey];
-  if (!scenario) return;
+async function runScenario(scenarioKey) {
+  const events = SCENARIOS[scenarioKey];
+  if (!events) return;
 
-  showToast(`Injecting scenario: ${scenarioKey.replace('_', ' ')}...`);
-  for (const ev of scenario) {
+  spawnToast(`🚀 Running Scenario: ${scenarioKey.toUpperCase().replace('_', ' ')} (${events.length} events)...`);
+  for (const ev of events) {
     ev.timestamp = new Date().toISOString();
-    await submitEventPayload(ev);
+    await submitLearningEvent(ev);
+    // Slight pause to visualize sequential flow
+    await new Promise(r => setTimeout(r, 120));
   }
 }
 
 async function fetchAuditLogs() {
   try {
     const res = await fetch("/audit-logs?limit=40");
-    allAuditLogs = await res.json();
+    cachedAuditLogs = await res.json();
     renderAuditLogs();
-    document.getElementById("metricAudits").innerText = allAuditLogs.length;
   } catch (err) {
-    console.error("Error fetching audit logs:", err);
+    console.error("Error fetching audits:", err);
   }
 }
 
 function renderAuditLogs() {
-  const container = document.getElementById("auditStream");
-  const filtered = activeLogFilter === "CONFLICTS" 
-    ? allAuditLogs.filter(l => l.decisionType === "CONFLICT_RESOLVED")
-    : allAuditLogs;
+  const list = document.getElementById("auditList");
+  const filtered = currentLogFilter === "CONFLICTS"
+    ? cachedAuditLogs.filter(l => l.decisionType === "CONFLICT_RESOLVED")
+    : cachedAuditLogs;
 
   if (!filtered.length) {
-    container.innerHTML = `<div class="empty-state">No matching audit records found.</div>`;
+    list.innerHTML = `<div class="empty-placeholder">No audit logs found matching filter.</div>`;
     return;
   }
 
-  container.innerHTML = filtered.map(l => {
+  list.innerHTML = filtered.map(l => {
     const isConflict = l.decisionType === "CONFLICT_RESOLVED";
-    const dateStr = l.timestamp ? new Date(l.timestamp).toLocaleTimeString() : "";
-    const beforeSt = l.beforeState?.status || "none";
-    const afterSt = l.afterState?.status || "none";
-    const afterVer = l.afterState?.version ? `(v${l.afterState.version})` : "";
+    const timeStr = l.timestamp ? new Date(l.timestamp).toLocaleTimeString() : "";
+    const bStatus = l.beforeState?.status || "not_started";
+    const aStatus = l.afterState?.status || "none";
+    const aVersion = l.afterState?.version ? `(v${l.afterState.version})` : "";
 
     return `
-      <div class="audit-card ${isConflict ? 'conflict' : ''}">
-        <div class="audit-header">
-          <span class="audit-badge ${l.decisionType}">${l.decisionType}</span>
-          <span class="audit-time">${dateStr} | User: <strong>${l.userId}</strong> | Skill: <strong>${l.skillId}</strong></span>
+      <div class="audit-entry ${isConflict ? 'conflict' : ''}">
+        <div class="audit-entry-top">
+          <span class="audit-type-badge ${l.decisionType}">${l.decisionType}</span>
+          <span class="audit-meta-info">User: <strong>${l.userId}</strong> | Skill: <strong>${l.skillId}</strong> | ${timeStr}</span>
         </div>
-        <div class="audit-rule">${l.resolutionRule}</div>
-        <div class="audit-diff">
-          <span>Before: <strong>${beforeSt}</strong></span>
+        <div class="audit-rationale">${l.resolutionRule}</div>
+        <div class="audit-diff-strip">
+          <span>Before: <strong>${bStatus}</strong></span>
           <span>➜</span>
-          <span>After: <strong>${afterSt}</strong> ${afterVer}</span>
+          <span>After: <strong>${aStatus}</strong> ${aVersion}</span>
         </div>
       </div>
     `;
   }).join("");
 }
 
-function filterLogs(filterType) {
-  activeLogFilter = filterType;
-  document.getElementById("btnFilterAll").classList.toggle("active", filterType === "ALL");
-  document.getElementById("btnFilterConflicts").classList.toggle("active", filterType === "CONFLICTS");
+function setLogFilter(filterType) {
+  currentLogFilter = filterType;
+  document.getElementById("tabAll").classList.toggle("active", filterType === "ALL");
+  document.getElementById("tabConflicts").classList.toggle("active", filterType === "CONFLICTS");
   renderAuditLogs();
 }
 
-async function refreshMetrics() {
+async function refreshStats() {
   try {
-    const resConf = await fetch("/conflicts");
-    const conflicts = await resConf.json();
-    document.getElementById("metricConflicts").innerText = conflicts.length;
-    document.getElementById("metricUsers").innerText = "1+";
+    const res = await fetch("/stats");
+    const stats = await res.json();
+    document.getElementById("statLearners").innerText = stats.users;
+    document.getElementById("statConflicts").innerText = stats.conflicts;
+    document.getElementById("statAudits").innerText = stats.audits;
   } catch (err) {
-    console.error("Error fetching metrics:", err);
+    console.error("Error refreshing stats:", err);
   }
 }
 
 async function triggerReplay() {
-  const userId = document.getElementById("inpUserId").value.trim() || null;
+  const userId = document.getElementById("fUser").value.trim() || null;
   try {
     const res = await fetch("/replay", {
       method: "POST",
@@ -239,26 +240,31 @@ async function triggerReplay() {
       body: JSON.stringify({ userId: userId })
     });
     const data = await res.json();
-    showToast(`Replayed ${data.replayedCount} events deterministically!`);
-    await refreshUserData();
+    spawnToast(`↺ Replayed ${data.replayedCount} events deterministically for ${data.user}!`);
+    await loadUserData();
     await fetchAuditLogs();
+    await refreshStats();
   } catch (err) {
-    showToast(`Replay error: ${err.message}`);
+    spawnToast(`Replay error: ${err.message}`);
   }
 }
 
-async function sendChatbotMessage() {
+async function handleChatSend() {
   const input = document.getElementById("chatInput");
   const msg = input.value.trim();
   if (!msg) return;
 
-  const chatBox = document.getElementById("chatBox");
-  chatBox.innerHTML += `<div class="chat-bubble user">${msg}</div>`;
+  const thread = document.getElementById("chatThread");
+  thread.innerHTML += `
+    <div class="chat-msg user">
+      <div class="msg-bubble">${msg}</div>
+    </div>
+  `;
   input.value = "";
-  chatBox.scrollTop = chatBox.scrollHeight;
+  thread.scrollTop = thread.scrollHeight;
 
-  const targetSkill = document.getElementById("inpSkillId").value;
-  const userId = document.getElementById("inpUserId").value.trim() || currentUserId;
+  const targetSkill = document.getElementById("fSkill").value;
+  const userId = document.getElementById("fUser").value.trim() || currentLearner;
 
   try {
     const res = await fetch("/simulate/chatbot", {
@@ -271,20 +277,36 @@ async function sendChatbotMessage() {
       })
     });
     const data = await res.json();
-    chatBox.innerHTML += `<div class="chat-bubble ai">${data.chatbotReply}</div>`;
-    chatBox.scrollTop = chatBox.scrollHeight;
+    thread.innerHTML += `
+      <div class="chat-msg bot">
+        <i class="fa-solid fa-robot"></i>
+        <div class="msg-bubble">${data.chatbotReply}</div>
+      </div>
+    `;
+    thread.scrollTop = thread.scrollHeight;
 
-    await refreshUserData();
+    await loadUserData();
     await fetchAuditLogs();
-    await refreshMetrics();
+    await refreshStats();
   } catch (err) {
-    chatBox.innerHTML += `<div class="chat-bubble ai">Error connecting to reconciliation engine.</div>`;
+    thread.innerHTML += `
+      <div class="chat-msg bot">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div class="msg-bubble">Error communicating with reconciliation engine.</div>
+      </div>
+    `;
   }
 }
 
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.innerText = msg;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 3500);
+function spawnToast(msg) {
+  const container = document.getElementById("toastContainer");
+  const toast = document.createElement("div");
+  toast.className = "toast-item";
+  toast.innerHTML = `<i class="fa-solid fa-bell text-cyan"></i> <span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(10px)";
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
 }
