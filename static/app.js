@@ -1,5 +1,16 @@
-﻿let currentLearner = "student_101";
-let curriculumSkills = [];
+let currentLearner = "student_101";
+let curriculumSkills = [
+  { skillId: "MATH_01", skillName: "Basic Arithmetic", category: "Mathematics", prerequisiteId: null },
+  { skillId: "MATH_02", skillName: "Basic Algebra", category: "Mathematics", prerequisiteId: "MATH_01" },
+  { skillId: "MATH_03", skillName: "Advanced Algebra", category: "Mathematics", prerequisiteId: "MATH_02" },
+  { skillId: "MATH_04", skillName: "Calculus & Optimization", category: "Mathematics", prerequisiteId: "MATH_03" },
+  { skillId: "CS_01", skillName: "Python Fundamentals", category: "Computer Science", prerequisiteId: null },
+  { skillId: "CS_02", skillName: "Data Structures", category: "Computer Science", prerequisiteId: "CS_01" },
+  { skillId: "CS_03", skillName: "Algorithms & Complexity", category: "Computer Science", prerequisiteId: "CS_02" },
+  { skillId: "AI_01", skillName: "Linear Algebra for ML", category: "AI & Data Science", prerequisiteId: "MATH_03" },
+  { skillId: "AI_02", skillName: "Machine Learning Foundations", category: "AI & Data Science", prerequisiteId: "CS_02" },
+  { skillId: "AI_03", skillName: "Deep Learning & NLP", category: "AI & Data Science", prerequisiteId: "AI_02" }
+];
 let cachedAuditLogs = [];
 let currentLogFilter = "ALL";
 
@@ -56,6 +67,18 @@ function bindFormHandlers() {
     document.getElementById("activeUserBadge").innerText = currentLearner;
     await submitLearningEvent(payload);
   });
+
+  const userSel = document.getElementById("userSelector");
+  if (userSel) {
+    userSel.addEventListener("change", (e) => {
+      currentLearner = e.target.value;
+      const fUser = document.getElementById("fUser");
+      if (fUser) fUser.value = currentLearner;
+      const userBadge = document.getElementById("activeUserBadge");
+      if (userBadge) userBadge.innerText = currentLearner;
+      loadUserData();
+    });
+  }
 
   document.getElementById("btnReplayStream").addEventListener("click", triggerReplay);
   document.getElementById("btnChatSend").addEventListener("click", handleChatSend);
@@ -160,10 +183,13 @@ async function runScenario(scenarioKey) {
 
   spawnToast(`🚀 Running Scenario: ${scenarioKey.toUpperCase().replace('_', ' ')} (${events.length} events)...`);
   for (const ev of events) {
-    ev.timestamp = new Date().toISOString();
-    await submitLearningEvent(ev);
-    // Slight pause to visualize sequential flow
-    await new Promise(r => setTimeout(r, 120));
+    const payload = {
+      ...ev,
+      userId: currentLearner,
+      timestamp: new Date().toISOString()
+    };
+    await submitLearningEvent(payload);
+    await new Promise(r => setTimeout(r, 150));
   }
 }
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -24,12 +24,24 @@
         </div>
       </div>
       <div class="nav-controls">
+        <div class="user-select-box" style="display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 6px 12px;">
+          <span style="font-size: 11px; color: #94a3b8; font-weight: 600;"><i class="fa-solid fa-user text-cyan"></i> Learner:</span>
+          <select id="userSelector" style="background: transparent; border: none; color: #38bdf8; font-weight: 700; font-size: 12px; outline: none; cursor: pointer;">
+            <option value="student_101" style="background: #0f172a; color: #fff;">student_101 (Live Demo)</option>
+            <option value="alice_01" style="background: #0f172a; color: #fff;">alice_01 (Math Track)</option>
+            <option value="bob_02" style="background: #0f172a; color: #fff;">bob_02 (Source Conflict)</option>
+            <option value="charlie_03" style="background: #0f172a; color: #fff;">charlie_03 (Tiebreaker)</option>
+            <option value="david_04" style="background: #0f172a; color: #fff;">david_04 (Prereq Deferral)</option>
+            <option value="eva_05" style="background: #0f172a; color: #fff;">eva_05 (Idempotency)</option>
+            <option value="frank_06" style="background: #0f172a; color: #fff;">frank_06 (Out-Of-Order)</option>
+          </select>
+        </div>
         <div class="system-status-badge">
           <span class="pulse-indicator"></span>
-          <span>Engine Deterministic & Active</span>
+          <span>Deterministic Engine Active</span>
         </div>
         <button id="btnReplayStream" class="btn btn-secondary">
-          <i class="fa-solid fa-rotate-right"></i> Deterministic Replay
+          <i class="fa-solid fa-rotate-right"></i> Replay Stream
         </button>
       </div>
     </nav>
@@ -139,7 +151,18 @@
               </div>
               <div class="form-item">
                 <label for="fSkill">Target Skill</label>
-                <select id="fSkill" required></select>
+                <select id="fSkill" required>
+                  <option value="MATH_01">MATH_01 - Basic Arithmetic</option>
+                  <option value="MATH_02">MATH_02 - Basic Algebra</option>
+                  <option value="MATH_03">MATH_03 - Advanced Algebra</option>
+                  <option value="MATH_04">MATH_04 - Calculus & Optimization</option>
+                  <option value="CS_01">CS_01 - Python Fundamentals</option>
+                  <option value="CS_02">CS_02 - Data Structures</option>
+                  <option value="CS_03">CS_03 - Algorithms & Complexity</option>
+                  <option value="AI_01">AI_01 - Linear Algebra for ML</option>
+                  <option value="AI_02">AI_02 - Machine Learning Foundations</option>
+                  <option value="AI_03">AI_03 - Deep Learning & NLP</option>
+                </select>
               </div>
             </div>
 
